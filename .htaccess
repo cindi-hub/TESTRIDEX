@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# Redirect semua request ke index.php dengan parameter page
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([^/]+)/?$ index.php?page=$1 [L,QSA]
+
+# Optional: redirect index.php ke root
+RewriteCond %{THE_REQUEST} /index\.php\?page=([^\s&]+) [NC]
+RewriteRule ^ /%1? [R=301,L]
